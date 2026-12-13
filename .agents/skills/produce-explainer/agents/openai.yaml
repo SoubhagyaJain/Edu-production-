@@ -1,0 +1,6 @@
+interface:
+  display_name: "Produce an Explainer"
+  short_description: "Direct, render and review a narrated educational film"
+  default_prompt: "Use $produce-explainer to turn my material into a finished animated video and inspect the result."
+policy:
+  allow_implicit_invocation: true
