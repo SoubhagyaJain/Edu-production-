@@ -1,0 +1,23 @@
+{
+  "before": {
+    "lines": 3944,
+    "story_bytes": 38795,
+    "story_tokens": 14753,
+    "visuals_bytes": 36051,
+    "visuals_tokens": 14056
+  },
+  "after": {
+    "lines": 225,
+    "story_bytes": 6058,
+    "story_tokens": 1940,
+    "visuals_bytes": 3314,
+    "visuals_tokens": 1242
+  },
+  "reduction_percent": {
+    "lines": 94.3,
+    "story_bytes": 84.38,
+    "story_tokens": 86.85,
+    "visuals_bytes": 90.81,
+    "visuals_tokens": 91.16
+  }
+}

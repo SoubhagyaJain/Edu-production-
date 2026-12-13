@@ -1,0 +1,86 @@
+[
+  {
+    "id": "hook",
+    "say": "You tapped once. So why did you get two tickets?",
+    "status": "illustration",
+    "source": "Illustrative cinema service. Requests allocate one available seat in order. A retained K7 and matching intent reuse the first outcome."
+  },
+  {
+    "id": "request",
+    "say": "You ask for one seat. Your phone sends a request to the booking server.",
+    "status": "illustration",
+    "source": "Illustrative cinema service. Requests allocate one available seat in order. A retained K7 and matching intent reuse the first outcome."
+  },
+  {
+    "id": "save",
+    "say": "The server reserves a seat and sends back a confirmation.",
+    "status": "illustration",
+    "source": "Illustrative cinema service. Requests allocate one available seat in order. A retained K7 and matching intent reuse the first outcome."
+  },
+  {
+    "id": "drop",
+    "say": "But the reply gets lost. Your phone is still waiting.",
+    "status": "illustration",
+    "source": "Illustrative cinema service. Requests allocate one available seat in order. A retained K7 and matching intent reuse the first outcome."
+  },
+  {
+    "id": "unknown",
+    "say": "From the phone's perspective, that looks exactly like a booking that failed.",
+    "status": "reviewed",
+    "source": "AWS Builders’ Library, Making retries safe with idempotent APIs. https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/"
+  },
+  {
+    "id": "again",
+    "say": "So the phone tries again. To the server, that's another request.",
+    "status": "illustration",
+    "source": "Illustrative cinema service. Requests allocate one available seat in order. A retained K7 and matching intent reuse the first outcome."
+  },
+  {
+    "id": "double",
+    "say": "It reserves another seat. Now you have two.",
+    "status": "illustration",
+    "source": "Illustrative cinema service. Requests allocate one available seat in order. A retained K7 and matching intent reuse the first outcome."
+  },
+  {
+    "id": "key",
+    "say": "Let's replay that tap. This time the phone creates a unique booking key.",
+    "status": "reviewed",
+    "source": "AWS Builders’ Library, Making retries safe with idempotent APIs. https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/"
+  },
+  {
+    "id": "atomic",
+    "say": "The server saves the key, the reservation, and the result together. Either all three stick, or none do.",
+    "status": "reviewed",
+    "source": "AWS Builders’ Library, Making retries safe with idempotent APIs. https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/"
+  },
+  {
+    "id": "lost",
+    "say": "We lose the reply again. Which key should the phone send this time?",
+    "status": "illustration",
+    "source": "Illustrative cinema service. Requests allocate one available seat in order. A retained K7 and matching intent reuse the first outcome."
+  },
+  {
+    "id": "match",
+    "say": "The same one. The server recognizes the key and checks that the booking details match.",
+    "status": "reviewed",
+    "source": "AWS Builders’ Library, Making retries safe with idempotent APIs. https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/"
+  },
+  {
+    "id": "return",
+    "say": "It returns the original confirmation. Look at the seats. Still just one.",
+    "status": "illustration",
+    "source": "Illustrative cinema service. Requests allocate one available seat in order. A retained K7 and matching intent reuse the first outcome."
+  },
+  {
+    "id": "name",
+    "say": "That property is called idempotency. Repeating the request has the same effect as doing it once.",
+    "status": "reviewed",
+    "source": "AWS Builders’ Library, Making retries safe with idempotent APIs. https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/"
+  },
+  {
+    "id": "insight",
+    "say": "Reuse the key for retries while the server remembers it. For a genuinely new booking, generate a new key.",
+    "status": "reviewed",
+    "source": "https://docs.stripe.com/api/idempotent_requests"
+  }
+]

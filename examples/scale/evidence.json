@@ -1,0 +1,38 @@
+[
+  {
+    "id": "hook",
+    "say": "How tall would these three stacks be if we shared the weights equally?",
+    "status": "question",
+    "source": "Direct arithmetic. (2 + 4 + 6) / 3 = (3 + 4 + 5) / 3 = (4 + 4 + 4) / 3 = 4."
+  },
+  {
+    "id": "count",
+    "say": "Each block weighs one kilogram. We have two, four, and six.",
+    "status": "reviewed",
+    "source": "Direct arithmetic. (2 + 4 + 6) / 3 = (3 + 4 + 5) / 3 = (4 + 4 + 4) / 3 = 4."
+  },
+  {
+    "id": "first",
+    "say": "Slide one weight from the tallest stack to the shortest. Now we've got three, four, and five.",
+    "status": "reviewed",
+    "source": "Direct arithmetic. (2 + 4 + 6) / 3 = (3 + 4 + 5) / 3 = (4 + 4 + 4) / 3 = 4."
+  },
+  {
+    "id": "predict",
+    "say": "Which weight would you move next?",
+    "status": "question",
+    "source": "Direct arithmetic. (2 + 4 + 6) / 3 = (3 + 4 + 5) / 3 = (4 + 4 + 4) / 3 = 4."
+  },
+  {
+    "id": "second",
+    "say": "Take one more from the right. Now all three stacks have four.",
+    "status": "reviewed",
+    "source": "Direct arithmetic. (2 + 4 + 6) / 3 = (3 + 4 + 5) / 3 = (4 + 4 + 4) / 3 = 4."
+  },
+  {
+    "id": "result",
+    "say": "We still have twelve weights. Twelve divided by three is four. That's the average, the amount each group gets when we share equally.",
+    "status": "reviewed",
+    "source": "Direct arithmetic. (2 + 4 + 6) / 3 = (3 + 4 + 5) / 3 = (4 + 4 + 4) / 3 = 4."
+  }
+]

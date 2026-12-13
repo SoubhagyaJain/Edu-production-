@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "evidence",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,47}$"
+      },
+      "say": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 540
+      },
+      "source": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "page": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "quote": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "status": {
+        "enum": [
+          "reviewed",
+          "supported",
+          "illustration",
+          "question",
+          "uncertain",
+          "contradicted"
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "say",
+      "status"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1,
+  "maxItems": 90
+}

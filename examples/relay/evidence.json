@@ -1,0 +1,4 @@
+[
+  {"id":"route","say":"How many hops does this message take?","status":"question"},
+  {"id":"answer","say":"One message crosses two links.","status":"illustration","source":"The depicted path has three consecutive stations and two edges."}
+]

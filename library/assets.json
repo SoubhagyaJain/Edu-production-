@@ -1,0 +1,17 @@
+{
+  "packet": [
+    {"shape":"box","size":68,"height":46,"color":"#53d6ee"},
+    {"shape":"line","points":[[-26,-14],[0,4],[26,-14]],"stroke":4,"color":"#0b0d12"}
+  ],
+  "target": [
+    {"shape":"circle","size":32,"stroke":3,"color":"#ffca64"},
+    {"shape":"circle","size":18,"stroke":3,"color":"#ffca64"},
+    {"shape":"circle","size":6,"color":"#ffca64"}
+  ],
+  "server": [
+    {"shape":"box","size":96,"height":124,"color":"#293747"},
+    {"shape":"box","size":72,"height":17,"xy":[0,-32],"color":"#aab3c1"},
+    {"shape":"box","size":72,"height":17,"xy":[0,0],"color":"#aab3c1"},
+    {"shape":"circle","xy":[-27,32],"size":6,"color":"#69e1ab"}
+  ]
+}

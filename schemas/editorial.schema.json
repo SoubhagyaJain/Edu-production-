@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "editorial",
+  "type": "object",
+  "properties": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "findings": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 540
+    },
+    "changes": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 540
+    },
+    "remaining": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 540
+    }
+  },
+  "required": [
+    "sha256",
+    "findings",
+    "changes",
+    "remaining"
+  ],
+  "additionalProperties": false
+}

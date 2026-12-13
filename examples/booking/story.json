@@ -1,0 +1,307 @@
+{
+  "version": 1,
+  "kind": "drawing",
+  "title": "One booking, two requests",
+  "answer": "Within its retention window a service can recognize the same intent and return the stored result without repeating the effect.",
+  "assumptions": "Illustrative booking service. A unique key belongs to one caller and intent. Concurrent requests are serialized, and all effects are local to one transaction.",
+  "audience": "Curious beginner",
+  "voice": "guide",
+  "lang": "en-us",
+  "speed": 0.94,
+  "hold": 1.45,
+  "assets": ["Cinema app with original night artwork", "Booking ledger", "Two paths, two lost replies", "Four seats with persistent status"],
+  "sources": [
+    "AWS Builders’ Library, Making retries safe with idempotent APIs. https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
+    "The example assumes the same payload. A changed payload using the same key should be rejected. External payment effects need their own guarantees.",
+    "https://docs.stripe.com/api/idempotent_requests"
+  ],
+  "beats": [
+    {
+      "id": "hook",
+      "cue": "tickets",
+      "label": "Did you book twice?",
+      "motion": "Two adjacent reserved seats expose the risk.",
+      "say": "You tapped once. So why did you get two tickets?",
+      "gap": 0.68
+    },
+    {
+      "id": "request",
+      "cue": "server",
+      "label": "One tap",
+      "motion": "Carry a single booking request from the phone to the service.",
+      "say": "You ask for one seat. Your phone sends a request to the booking server.",
+      "gap": 0.16
+    },
+    {
+      "id": "save",
+      "cue": "seat",
+      "label": "Seat A1 reserved",
+      "motion": "Fill the first seat and prepare a receipt.",
+      "say": "The server reserves a seat and sends back a confirmation.",
+      "gap": 0.16,
+      "sfx": true
+    },
+    {
+      "id": "drop",
+      "cue": "lost",
+      "label": "No reply",
+      "motion": "Break the return path halfway. Keep the seat filled.",
+      "say": "But the reply gets lost. Your phone is still waiting.",
+      "gap": 0.16
+    },
+    {
+      "id": "unknown",
+      "cue": "failed",
+      "label": "What happened?",
+      "motion": "Run out the timer on the phone while the server still shows A1.",
+      "say": "From the phone's perspective, that looks exactly like a booking that failed.",
+      "gap": 0.16
+    },
+    {
+      "id": "again",
+      "cue": "another",
+      "label": "Try again?",
+      "motion": "Send the same payload again without an identity.",
+      "say": "So the phone tries again. To the server, that's another request.",
+      "gap": 0.16
+    },
+    {
+      "id": "double",
+      "cue": "two",
+      "label": "Two bookings",
+      "motion": "Fill the neighbor without clearing the first seat.",
+      "say": "It reserves another seat. Now you have two.",
+      "gap": 0.16,
+      "sfx": true
+    },
+    {
+      "id": "key",
+      "cue": "key",
+      "label": "One booking key",
+      "motion": "Rewind the seats and stamp one intent with K7.",
+      "say": "Let's replay that tap. This time the phone creates a unique booking key.",
+      "gap": 0.16
+    },
+    {
+      "id": "atomic",
+      "cue": "together",
+      "label": "Save together",
+      "motion": "K7 and a seat request arrive. The server commits the key and seat together.",
+      "say": "The server saves the key, the reservation, and the result together. Either all three stick, or none do.",
+      "gap": 0.16,
+      "sfx": true
+    },
+    {
+      "id": "lost",
+      "cue": "again",
+      "label": "Same lost reply",
+      "motion": "Lose the confirmation at the same location.",
+      "say": "We lose the reply again. Which key should the phone send this time?",
+      "gap": 0.68
+    },
+    {
+      "id": "match",
+      "cue": "recognizes",
+      "label": "Reuse K7",
+      "motion": "Compare K7 and the requested quantity with the saved record. Keep A2 free.",
+      "say": "The same one. The server recognizes the key and checks that the booking details match.",
+      "gap": 0.16,
+      "sfx": true
+    },
+    {
+      "id": "return",
+      "cue": "original",
+      "label": "Same receipt",
+      "motion": "Bring the original seat number to the phone and leave the second seat empty.",
+      "say": "It returns the original confirmation. Look at the seats. Still just one.",
+      "gap": 0.16
+    },
+    {
+      "id": "name",
+      "cue": "idempotency",
+      "label": "Idempotency",
+      "motion": "Bracket both requests and the single reservation.",
+      "say": "That property is called idempotency. Repeating the request has the same effect as doing it once.",
+      "gap": 0.16
+    },
+    {
+      "id": "insight",
+      "cue": "new",
+      "label": "One key per intention",
+      "motion": "Show the same key for retries and a distinct key for a new purchase.",
+      "say": "Reuse the key for retries while the server remembers it. For a genuinely new booking, generate a new key.",
+      "gap": 0
+    }
+  ],
+  "why_this_insight": "Show the same key for retries and a distinct key for a new purchase. Within its retention window a service can recognize the same intent and return the stored result without repeating the effect.",
+  "symbols": {
+    "phone": [
+      {"shape": "box", "xy": [0, 0], "color": "#111722", "size": 190, "height": 318, "stroke": 0},
+      {"shape": "box", "xy": [0, 0], "color": "#495465", "size": 190, "height": 318, "stroke": 2},
+      {"shape": "box", "xy": [0, -145], "color": "#40495b", "size": 52, "height": 6, "stroke": 0},
+      {"shape": "text", "xy": [0, -175], "color": "#aab3c1", "text": "YOUR PHONE", "size": 23},
+      {"shape": "box", "xy": [0, -65], "color": "#1a2037", "size": 162, "height": 122, "stroke": 0},
+      {"shape": "circle", "xy": [28, -89], "color": "#ffca64", "size": 21},
+      {"shape": "circle", "xy": [-46, -103], "color": "#fcfaf2", "size": 2},
+      {"shape": "circle", "xy": [-20, -82], "color": "#bb9aff", "size": 3},
+      {"shape": "circle", "xy": [57, -108], "color": "#fcfaf2", "size": 2},
+      {"shape": "polygon", "points": [[-81, -46], [-37, -87], [-7, -54], [13, -69], [47, -33], [81, -65], [81, -6], [-81, -6]], "color": "#384372"},
+      {"shape": "polygon", "points": [[-81, -20], [-47, -53], [6, -25], [51, -51], [81, -29], [81, -6], [-81, -6]], "color": "#232747"},
+      {"shape": "text", "xy": [0, -17], "color": "#fcfaf2", "text": "MIDNIGHT", "size": 22},
+      {"shape": "box", "xy": [0, 145], "color": "#40495b", "size": 64, "height": 4, "stroke": 0}
+    ],
+    "ledger": [
+      {"shape": "box", "xy": [0, 0], "color": "#10141d", "size": 222, "height": 318, "stroke": 0},
+      {"shape": "box", "xy": [0, 0], "color": "#40495b", "size": 222, "height": 318, "stroke": 2},
+      {"shape": "text", "xy": [0, -175], "color": "#aab3c1", "text": "BOOKINGS", "size": 23},
+      {"shape": "box", "xy": [0, -107], "color": "#1b2331", "size": 182, "height": 60, "stroke": 0},
+      {"shape": "text", "xy": [21, -98], "color": "#fcfaf2", "text": "Ledger", "size": 26},
+      {"shape": "line", "points": [[-73, -117], [-46, -117], [-46, -95], [-73, -95], [-73, -117]], "stroke": 2, "color": "#53d6ee"},
+      {"shape": "line", "points": [[-66, -110], [-53, -110]], "stroke": 2, "color": "#53d6ee"},
+      {"shape": "line", "points": [[-66, -102], [-58, -102]], "stroke": 2, "color": "#53d6ee"}
+    ],
+    "chair": [
+      {"shape": "box", "xy": [0, 0], "color": "#202632", "size": 82, "height": 63, "stroke": 0},
+      {"shape": "box", "xy": [0, 0], "color": "#40495b", "size": 82, "height": 63, "stroke": 2},
+      {"shape": "box", "xy": [-44, 24], "color": "#40495b", "size": 12, "height": 38, "stroke": 0},
+      {"shape": "box", "xy": [44, 24], "color": "#40495b", "size": 12, "height": 38, "stroke": 0},
+      {"shape": "box", "xy": [0, 35], "color": "#323c4f", "size": 75, "height": 15, "stroke": 0}
+    ],
+    "theater": [
+      {"shape": "box", "xy": [0, 0], "color": "#10141d", "size": 608, "height": 246, "stroke": 0},
+      {"shape": "box", "xy": [0, 0], "color": "#262f3e", "size": 608, "height": 246, "stroke": 2},
+      {"shape": "line", "points": [[-262, -85], [-175, -92], [-90, -96], [0, -97], [90, -96], [175, -92], [262, -85]], "stroke": 3, "color": "#40495b"},
+      {"shape": "text", "xy": [0, -63], "color": "#aab3c1", "text": "SCREEN  01", "size": 21}
+    ],
+    "reserved": [
+      {"shape": "box", "xy": [0, 0], "color": "#69e1ab", "size": 82, "height": 63, "stroke": 4},
+      {"shape": "box", "xy": [0, 35], "color": "#69e1ab", "size": 75, "height": 15, "stroke": 0}
+    ]
+  },
+  "layers": [
+    {"op": "place", "id": "app", "art": "phone", "xy": [146, 475], "keys": [{"at": "hook.start"}]},
+    {"op": "place", "id": "db", "art": "ledger", "xy": [554, 475], "keys": [{"at": "hook.start"}]},
+    {"op": "place", "id": "call", "art": {"shape": "arrow", "points": [[253, 422], [430, 422]], "stroke": 3, "color": "#40495b"}, "xy": [0, 0], "keys": [{"at": "hook.start"}]},
+    {"op": "place", "id": "reply", "art": {"shape": "arrow", "points": [[430, 544], [253, 544]], "stroke": 3, "color": "#40495b"}, "xy": [0, 0], "keys": [{"at": "hook.start"}]},
+    {
+      "op": "place",
+      "id": "requestWord",
+      "art": {"shape": "text", "xy": [342, 383], "color": "#aab3c1", "text": "REQUEST", "size": 21},
+      "xy": [0, 0],
+      "keys": [{"at": "hook.start"}]
+    },
+    {"op": "place", "id": "replyWord", "art": {"shape": "text", "xy": [342, 506], "color": "#aab3c1", "text": "REPLY", "size": 21}, "xy": [0, 0], "keys": [{"at": "hook.start"}]},
+    {"op": "place", "id": "venue", "art": "theater", "xy": [360, 803], "keys": [{"at": "hook.start"}]},
+    {"op": "place", "id": "chairs", "art": "chair", "xy": [144, 790], "keys": [{"at": "hook.start"}], "repeat": {"count": 4, "step": [144, 0]}},
+    {
+      "op": "place",
+      "id": "numbers",
+      "art": [
+        {"shape": "text", "xy": [0, 8], "color": "#fcfaf2", "text": "A1", "size": 24},
+        {"shape": "text", "xy": [0, 8], "color": "#fcfaf2", "text": "A2", "size": 24},
+        {"shape": "text", "xy": [0, 8], "color": "#fcfaf2", "text": "A3", "size": 24},
+        {"shape": "text", "xy": [0, 8], "color": "#fcfaf2", "text": "A4", "size": 24}
+      ],
+      "xy": [144, 790],
+      "keys": [{"at": "hook.start"}],
+      "repeat": {"count": 4, "step": [144, 0]}
+    },
+    {"op": "place", "id": "firstSeat", "art": "reserved", "xy": [144, 790], "keys": [{"at": "hook.start"}], "when": {"a1": "Held"}},
+    {
+      "op": "place",
+      "id": "extraSeat",
+      "art": {"shape": "box", "xy": [0, 0], "color": "#ff7775", "size": 82, "height": 63, "stroke": 4},
+      "xy": [288, 790],
+      "keys": [{"at": "hook.start"}],
+      "when": {"a2": "Held"}
+    },
+    {
+      "op": "labels",
+      "id": "readouts",
+      "size": 32,
+      "lines": [
+        {"at": "hook.start", "text": "One tap. Two tickets?", "color": "#fcfaf2"},
+        {"at": "request.start", "text": "One seat, please", "color": "#53d6ee"},
+        {"at": "save.land", "text": "A1 is yours", "color": "#69e1ab"},
+        {"at": "drop.land", "text": "Silence on the phone", "color": "#ffca64"},
+        {"at": "unknown.start", "text": "Did it fail, or did the reply fail?", "color": "#fcfaf2"},
+        {"at": "again.start", "text": "Same intent, another request", "color": "#53d6ee"},
+        {"at": "double.seat", "text": "Two requests  /  two seats", "color": "#ff7775"},
+        {"at": "key.start", "text": "Replay with a booking key", "color": "#bb9aff"},
+        {"at": "atomic.land", "text": "One record   •   K7 + A1", "color": "#69e1ab"},
+        {"at": "lost.land", "text": "Retry with K7 or a new key?", "color": "#fcfaf2"},
+        {"at": "match.start", "text": "K7   •   same booking details", "color": "#69e1ab"},
+        {"at": "return.original", "text": "Two requests  /  one seat", "color": "#69e1ab"},
+        {"at": "name.start", "text": "Same effect as one request", "color": "#fcfaf2"},
+        {"at": "insight.start", "text": "Retry  →  K7", "color": "#53d6ee", "until": "insight.new"}
+      ]
+    },
+    {
+      "op": "place",
+      "id": "last",
+      "art": {"shape": "text", "xy": [0, 0], "color": "#69e1ab", "text": "Retry  →  K7      New booking  →  K8", "size": 32},
+      "xy": [360, 997],
+      "at": "insight.new"
+    }
+  ],
+  "interactions": {
+    "fields": {
+      "screen": {"xy": [146, 518], "width": 160, "initial": "Book 1", "color": "#53d6ee"},
+      "intent": {"xy": [146, 580], "width": 160, "initial": "No key", "color": "#aab3c1"},
+      "count": {"xy": [554, 444], "width": 194, "initial": "1", "color": "#53d6ee", "label": "Calls"},
+      "stored": {"xy": [554, 507], "width": 194, "initial": "None", "color": "#aab3c1", "label": "Key"},
+      "seat": {"xy": [554, 570], "width": 194, "initial": "A1", "color": "#69e1ab", "label": "Seat"},
+      "a1": {"xy": [144, 880], "width": 116, "initial": "Held", "color": "#69e1ab"},
+      "a2": {"xy": [288, 880], "width": 116, "initial": "Free", "color": "#aab3c1"},
+      "a3": {"xy": [432, 880], "width": 116, "initial": "Free", "color": "#aab3c1"},
+      "a4": {"xy": [576, 880], "width": 116, "initial": "Free", "color": "#aab3c1"}
+    },
+    "events": [
+      {"at": "hook.once", "color": "#53d6ee", "focus": ["screen"]},
+      {"at": "hook.land", "color": "#ff7775", "set": {"a2": "Held", "count": "2", "seat": "A1 + A2"}},
+      {"at": "request.start", "color": "#aab3c1", "set": {"count": "0", "a1": "Free", "a2": "Free", "seat": "None"}},
+      {"at": "request.sends", "color": "#53d6ee", "set": {"screen": "Waiting"}},
+      {"at": "request.land", "color": "#53d6ee", "send": {"text": "+1", "duration": 1.34, "points": [[284, 422], [400, 422]], "lost": false}, "set": {"count": "1"}},
+      {"at": "save.land", "color": "#69e1ab", "set": {"seat": "A1", "a1": "Held"}},
+      {"at": "drop.land", "color": "#ffca64", "send": {"text": "A1", "duration": 2.25, "points": [[400, 544], [342, 544]], "lost": true}, "expect": {"seat": "A1"}, "span": 2.95},
+      {"at": "drop.waiting", "color": "#ffca64", "focus": ["screen"], "meter": true, "span": 4.5},
+      {"at": "unknown.land", "color": "#ffca64", "focus": ["seat", "a1"]},
+      {"at": "again.land", "color": "#53d6ee", "send": {"text": "+1", "duration": 1.65, "points": [[284, 422], [400, 422]], "lost": false}, "set": {"count": "2"}},
+      {"at": "double.reserves", "color": "#ff7775", "set": {"seat": "A1 + A2", "a2": "Held"}, "expect": {"a1": "Held", "a2": "Free"}},
+      {"at": "double.land", "color": "#ff7775", "focus": ["a1", "a2"]},
+      {"at": "key.replay", "color": "#aab3c1", "set": {"count": "0", "a1": "Free", "a2": "Free", "seat": "None", "screen": "Book 1"}},
+      {"at": "key.land", "color": "#bb9aff", "set": {"intent": "K7"}},
+      {"at": "key.land", "color": "#bb9aff", "offset": 0.31, "set": {"screen": "Waiting"}},
+      {"at": "atomic.key", "color": "#bb9aff", "send": {"text": "K7 • 1", "duration": 1.61, "points": [[302, 422], [382, 422]], "lost": false}, "set": {"count": "1"}},
+      {"at": "atomic.land", "color": "#69e1ab", "set": {"seat": "A1", "a1": "Held", "stored": "K7"}, "expect": {"seat": "None", "intent": "K7"}},
+      {"at": "atomic.stick", "color": "#69e1ab", "focus": ["seat", "stored", "a1"], "span": 1.6},
+      {"at": "lost.land", "color": "#ffca64", "send": {"text": "A1", "duration": 1.6, "points": [[400, 544], [342, 544]], "lost": true}, "span": 2.75},
+      {"at": "lost.which", "color": "#ffca64", "focus": ["screen"], "meter": true, "span": 3.0},
+      {"at": "match.same", "color": "#bb9aff", "focus": ["intent"]},
+      {
+        "at": "match.land",
+        "color": "#bb9aff",
+        "send": {"text": "K7 • 1", "duration": 1.39, "points": [[302, 422], [382, 422]], "lost": false},
+        "set": {"count": "2"},
+        "expect": {"stored": "K7", "intent": "K7", "a2": "Free"},
+        "focus": ["stored"]
+      },
+      {"at": "match.match", "color": "#69e1ab", "focus": ["intent", "stored", "seat"]},
+      {
+        "at": "return.land",
+        "color": "#69e1ab",
+        "send": {"text": "A1", "duration": 1.15, "points": [[400, 544], [284, 544]], "lost": false},
+        "set": {"screen": "Seat A1"},
+        "expect": {"seat": "A1", "a2": "Free"}
+      },
+      {"at": "return.seats", "color": "#53d6ee", "focus": ["a1", "a2"]},
+      {"at": "return.one", "color": "#69e1ab", "focus": ["a1"]},
+      {"at": "name.land", "color": "#69e1ab", "focus": ["count", "seat"], "span": 1.55},
+      {"at": "name.request", "color": "#bb9aff", "focus": ["stored", "intent"]},
+      {"at": "name.effect", "color": "#69e1ab", "focus": ["seat", "screen", "a1"], "span": 1.6},
+      {"at": "insight.retries", "color": "#53d6ee", "focus": ["intent"]},
+      {"at": "insight.remembers", "color": "#69e1ab", "focus": ["stored"], "span": 1.4},
+      {"at": "insight.land", "color": "#bb9aff", "focus": ["intent"]}
+    ]
+  }
+}

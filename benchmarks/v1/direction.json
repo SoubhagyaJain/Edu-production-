@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "palette": {"field":"#0b0d12","ink":"#fcfaf2","context":"#aab3c1","focus":"#53d6ee","result":"#69e1ab","risk":"#ff7775","question":"#ffca64","secondary":"#bb9aff"},
+  "fonts": ["Permanent Marker", "Lato"],
+  "motion": {"trace":0.72, "transfer":1.15, "settle":0.32, "zoom":1.05, "prediction_gap":0.66,"easing":"smoothstep"},
+  "rules": {"drift_max":0.08,"loudness_tolerance":1.6,"true_peak_max":-1.0,"hook_max":5.0,"quiet_review":2.6,"min_label_px720":21,"result_hold_min":0.7,"cue_tolerance":0.12},
+  "patterns": {
+    "7f52c547ed42": {
+      "name":"Workflow with a policy boundary",
+      "shots":[[0,4,"A three-part ink reveal introduces the release. Pause after the name, then ask what problem it solves."],[4,40,"The change stays above the code. Blocked rows accumulate in one location so waiting has a visible cost."],[40,72,"Break review into three jobs and reserve the bottom half for the current intervention."],[72,95,"Red rows turn green in place on fixes at 74–75s. An upward packet lands on the original change around 77s. The comment persists for the explanation."],[95,127,"Keep the change in place. Trace the approval rule for a text edit and contrast it with a sensitive change. This separates permission from technical success."],[127,159,"Terminal, availability, then promotional close. Stop a new lesson at the decision."]],
+      "recipe":"Pin the recipient, expose each blocker, commit each change on the verb, replay with one policy input changed.",
+      "audio":"Short clipped opening. A breath between updated code and the next consequence at 76s. Stress on every and approve."
+    },
+    "9bed87b49ca8": {
+      "name":"Failure and constrained recovery",
+      "shots":[[0,6,"Start with an operator, a prompt and a full table. The typing creates a prediction."],[6,15,"A missing condition grows from an absent line to a mass deletion. The single-row focus hits one around 12s. Red sweeps through successive rows on all and ten million."],[15,54,"Restore sounds plausible until new data appears. Keep the later row and orders visible as constraints."],[54,111,"Map time onto a series of blocks. One last red event becomes the stopping boundary. Advance the cursor while preserving the original production state."],[111,154,"Recovery sits below production. At 148s a selected subset travels up on insert. The later row remains and can be checked at 151s."],[154,178,"Check identifiers, then name the dependency that makes the procedure possible."]],
+      "recipe":"Show the tempting fix, preserve an invariant, isolate and move only the missing quantity, check the untouched object.",
+      "audio":"Short pause after the missing condition. Emphasize contrasting quantities. The quiet gap before users gives the transferred rows time to settle."
+    },
+    "a64693c48144": {
+      "name":"Ephemeral state and a lost signal",
+      "shots":[[0,7,"One status appears above a conversation. A field of smaller phones expands the question to scale."],[7,34,"Lock the two participants to opposite sides. Show the action before the payload."],[34,71,"Magnify the signal into fields beside its sender and explicitly separate metadata from the text. Return to the same server."],[71,115,"A route between chat servers is initially missing. A lookup table becomes partitioned while both endpoints stay fixed."],[115,145,"Contrast offline delivery and real-time state. Keep the database off the temporary route."],[145,162,"List stop, send and disconnect. With the connection gone, a timer fills at 157–161s. The header clears on disappears. The underlying message survives."],[162,178,"Return to the same path to compare durable and disposable information."]],
+      "recipe":"Follow one packet, magnify its fields, break the route and let the observer infer expiry from a local timer.",
+      "audio":"Question climbs through real time to the scale word. A slight pause precedes the disappearing label. Message receives a strong attack in the recap."
+    },
+    "acd6f5abfe00": {
+      "name":"Nested scopes",
+      "shots":[[0,15,"Contrast the two names against an existing laptop and router, spelling the acronym with a pause."],[15,38,"A close view of fields sits beside the route, explaining the gap in the apparent solution."],[38,70,"Widen beyond a wall. A red observer changes the point of view while the left route holds."],[70,90,"Gold payload inside cyan wrapper. The outer layer follows the packet to the router at 84s, clears around removes at 85–86s, and the inner state persists through the next hop."],[90,105,"Replay the two distances on parallel miniature paths. The highlighted end-to-end route holds for about two seconds."],[105,139.13,"Change the environment, keep the endpoints, and test the distinction again."]],
+      "recipe":"Keep inner identity and outer boundary separate. Move them together until the boundary, then release only the outer state.",
+      "audio":"Terms spoken separately, small break after encryption at 83s. Stress reaches, removes and end to end."
+    }
+  }
+}

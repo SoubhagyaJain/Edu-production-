@@ -1,0 +1,390 @@
+{
+  "retry": {
+    "metrics": {
+      "sha256": "df7ab7653f17c2cd4059379033396a50de6104e4bb870efa8005571599acaf06",
+      "file": "video.mp4",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30.0,
+      "frames": 2109,
+      "seconds": 70.3,
+      "drift": 0.0,
+      "active_fraction": 0.248,
+      "ink_p05_p50_p95": [
+        0.049961,
+        0.058208,
+        0.069444
+      ],
+      "change_p05_p50_p95": [
+        0.0,
+        0.0,
+        0.004369
+      ]
+    },
+    "audio": {
+      "lufs": -19.61,
+      "peak_dbtp": -1.97,
+      "range_lu": 3.0,
+      "quiet_fraction": 0.2657
+    },
+    "flags": [
+      "unknown",
+      "key",
+      "atomic",
+      "lost",
+      "match",
+      "return",
+      "name",
+      "insight"
+    ],
+    "sync_warnings": 3,
+    "layout": [],
+    "failures": [],
+    "state_changes": [],
+    "review": null
+  },
+  "booking": {
+    "metrics": {
+      "sha256": "88d0966a21e2bb344908ed00000b045631c000edb06a664795f448a861f3bafd",
+      "file": "video.mp4",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30.0,
+      "frames": 2109,
+      "seconds": 70.3,
+      "drift": 0.002,
+      "active_fraction": 0.2769,
+      "ink_p05_p50_p95": [
+        0.039979,
+        0.047068,
+        0.053289
+      ],
+      "change_p05_p50_p95": [
+        0.0,
+        0.0,
+        0.005864
+      ]
+    },
+    "audio": {
+      "lufs": -19.61,
+      "peak_dbtp": -1.97,
+      "range_lu": 3.0,
+      "quiet_fraction": 0.2654
+    },
+    "flags": [
+      "unknown",
+      "key",
+      "match"
+    ],
+    "sync_warnings": 0,
+    "layout": [],
+    "failures": [],
+    "state_changes": [
+      {
+        "at": "hook.land",
+        "seconds": 2.1849,
+        "field": "a2",
+        "before": "Free",
+        "after": "Held",
+        "changed_pixels": 45
+      },
+      {
+        "at": "hook.land",
+        "seconds": 2.1849,
+        "field": "count",
+        "before": "1",
+        "after": "2",
+        "changed_pixels": 12
+      },
+      {
+        "at": "hook.land",
+        "seconds": 2.1849,
+        "field": "seat",
+        "before": "A1",
+        "after": "A1 + A2",
+        "changed_pixels": 45
+      },
+      {
+        "at": "request.start",
+        "seconds": 3.6666666666666665,
+        "field": "count",
+        "before": "2",
+        "after": "0",
+        "changed_pixels": 7
+      },
+      {
+        "at": "request.start",
+        "seconds": 3.6666666666666665,
+        "field": "a1",
+        "before": "Held",
+        "after": "Free",
+        "changed_pixels": 34
+      },
+      {
+        "at": "request.start",
+        "seconds": 3.6666666666666665,
+        "field": "a2",
+        "before": "Held",
+        "after": "Free",
+        "changed_pixels": 37
+      },
+      {
+        "at": "request.start",
+        "seconds": 3.6666666666666665,
+        "field": "seat",
+        "before": "A1 + A2",
+        "after": "None",
+        "changed_pixels": 42
+      },
+      {
+        "at": "request.sends",
+        "seconds": 6.0788,
+        "field": "screen",
+        "before": "Book 1",
+        "after": "Waiting",
+        "changed_pixels": 59
+      },
+      {
+        "at": "request.land",
+        "seconds": 7.4656666666666665,
+        "field": "count",
+        "before": "0",
+        "after": "1",
+        "changed_pixels": 13
+      },
+      {
+        "at": "save.land",
+        "seconds": 9.471833333333334,
+        "field": "seat",
+        "before": "None",
+        "after": "A1",
+        "changed_pixels": 30
+      },
+      {
+        "at": "save.land",
+        "seconds": 9.471833333333334,
+        "field": "a1",
+        "before": "Free",
+        "after": "Held",
+        "changed_pixels": 34
+      },
+      {
+        "at": "again.land",
+        "seconds": 23.1797,
+        "field": "count",
+        "before": "1",
+        "after": "2",
+        "changed_pixels": 10
+      },
+      {
+        "at": "double.reserves",
+        "seconds": 24.7019,
+        "field": "seat",
+        "before": "A1",
+        "after": "A1 + A2",
+        "changed_pixels": 45
+      },
+      {
+        "at": "double.reserves",
+        "seconds": 24.7019,
+        "field": "a2",
+        "before": "Free",
+        "after": "Held",
+        "changed_pixels": 45
+      },
+      {
+        "at": "key.replay",
+        "seconds": 27.7924,
+        "field": "count",
+        "before": "2",
+        "after": "0",
+        "changed_pixels": 7
+      },
+      {
+        "at": "key.replay",
+        "seconds": 27.7924,
+        "field": "a1",
+        "before": "Held",
+        "after": "Free",
+        "changed_pixels": 34
+      },
+      {
+        "at": "key.replay",
+        "seconds": 27.7924,
+        "field": "a2",
+        "before": "Held",
+        "after": "Free",
+        "changed_pixels": 38
+      },
+      {
+        "at": "key.replay",
+        "seconds": 27.7924,
+        "field": "seat",
+        "before": "A1 + A2",
+        "after": "None",
+        "changed_pixels": 40
+      },
+      {
+        "at": "key.replay",
+        "seconds": 27.7924,
+        "field": "screen",
+        "before": "Waiting",
+        "after": "Book 1",
+        "changed_pixels": 54
+      },
+      {
+        "at": "key.land",
+        "seconds": 31.3766,
+        "field": "intent",
+        "before": "No key",
+        "after": "K7",
+        "changed_pixels": 46
+      },
+      {
+        "at": "key.land",
+        "seconds": 31.6866,
+        "field": "screen",
+        "before": "Book 1",
+        "after": "Waiting",
+        "changed_pixels": 51
+      },
+      {
+        "at": "atomic.key",
+        "seconds": 33.3013,
+        "field": "count",
+        "before": "0",
+        "after": "1",
+        "changed_pixels": 13
+      },
+      {
+        "at": "atomic.land",
+        "seconds": 35.30843333333333,
+        "field": "seat",
+        "before": "None",
+        "after": "A1",
+        "changed_pixels": 30
+      },
+      {
+        "at": "atomic.land",
+        "seconds": 35.30843333333333,
+        "field": "a1",
+        "before": "Free",
+        "after": "Held",
+        "changed_pixels": 34
+      },
+      {
+        "at": "atomic.land",
+        "seconds": 35.30843333333333,
+        "field": "stored",
+        "before": "None",
+        "after": "K7",
+        "changed_pixels": 37
+      },
+      {
+        "at": "match.land",
+        "seconds": 45.746500000000005,
+        "field": "count",
+        "before": "1",
+        "after": "2",
+        "changed_pixels": 10
+      },
+      {
+        "at": "return.land",
+        "seconds": 50.7355,
+        "field": "screen",
+        "before": "Waiting",
+        "after": "Seat A1",
+        "changed_pixels": 55
+      }
+    ],
+    "review": {
+      "sha256": "88d0966a21e2bb344908ed00000b045631c000edb06a664795f448a861f3bafd",
+      "findings": "I inspected decoded frames and sound around the lost reply, recognition and return. K7 clears the ledger. The second request increments Calls to 2 while seat A1 stays held and A2 stays free. The answer returns to the waiting phone on the original confirmation.",
+      "changes": "Rebuilt the booking display around a persistent record. Moved the payload away from the ledger edges and tied seat outlines to the same values as their labels. Fixed transition reporting so the previous phone state is Waiting.",
+      "remaining": "The drawing is brighter than the reference medians. The diagnostic, replay and comparison pauses leave time to inspect the two endpoints. This local transaction example assumes identical booking details and a retained key. It does not cover a separate payment provider."
+    }
+  },
+  "scale": {
+    "metrics": {
+      "sha256": "02d28cbea99347101e8e9857185d882484f71245733a58a0be14f968a87f35f5",
+      "file": "video.mp4",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30.0,
+      "frames": 913,
+      "seconds": 30.433333,
+      "drift": 0.00833,
+      "active_fraction": 0.2442,
+      "ink_p05_p50_p95": [
+        0.058526,
+        0.062307,
+        0.068056
+      ],
+      "change_p05_p50_p95": [
+        0.0,
+        0.0,
+        0.006944
+      ]
+    },
+    "audio": {
+      "lufs": -20.01,
+      "peak_dbtp": -2.0,
+      "range_lu": 6.6,
+      "quiet_fraction": 0.2894
+    },
+    "flags": [
+      "hook",
+      "first"
+    ],
+    "sync_warnings": 0,
+    "layout": [],
+    "failures": [],
+    "state_changes": [
+      {
+        "at": "first.land",
+        "seconds": 10.3461,
+        "field": "left",
+        "before": "2 kg",
+        "after": "3 kg",
+        "changed_pixels": 37
+      },
+      {
+        "at": "first.land",
+        "seconds": 10.3461,
+        "field": "right",
+        "before": "6 kg",
+        "after": "5 kg",
+        "changed_pixels": 39
+      },
+      {
+        "at": "second.land",
+        "seconds": 18.326700000000002,
+        "field": "left",
+        "before": "3 kg",
+        "after": "4 kg",
+        "changed_pixels": 38
+      },
+      {
+        "at": "second.land",
+        "seconds": 18.326700000000002,
+        "field": "right",
+        "before": "5 kg",
+        "after": "4 kg",
+        "changed_pixels": 40
+      }
+    ],
+    "review": {
+      "sha256": "02d28cbea99347101e8e9857185d882484f71245733a58a0be14f968a87f35f5",
+      "findings": "I counted twelve weights across the opening, two transfers and final hold. The recorded groups change from 2, 4, 6 to 3, 4, 5 to 4, 4, 4. The spoken directions match the two brass blocks in motion. The total stays at twelve kilograms.",
+      "changes": "Bound each count change to the landing key. Added an invariant total above the moving weights and a common height line on the final stack. The prediction finishes before movement begins.",
+      "remaining": "The filled blocks make the illustration brighter than the reference medians. Opening and first-stack holds allow counting. Values are the last settled readings during travel. Motion illustrates regrouping and does not simulate free fall."
+    }
+  },
+  "legacy_replay_sha256": "4a9359497423d73c97ef5ad3c7955cb24ba74e0bb92254136518b302469bb54e",
+  "references": {
+    "7f52c547ed42f889571319b1977f6440a3dc262a3dc23fa0bed714b69c9e9383": "workflow",
+    "9bed87b49ca8d5632c14156a8a6879f50b87546c0d80f968738470bf00e7fcd7": "database-recovery",
+    "a64693c481445939683cff89c5845f0de0c5ef95bcc076f8522c51aeb004d4db": "typing-status",
+    "acd6f5abfe00668b3db9b4bf681d899ab83dd4d9b23f018ba3b8a9ccb4f2d609": "wireless"
+  }
+}

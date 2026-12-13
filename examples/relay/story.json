@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "kind": "drawing",
+  "title": "One message, two hops",
+  "voice": "silent",
+  "hold": 1,
+  "beats": [
+    {"id":"route","say":"How many hops does this message take?","label":"Count the hops","motion":"Trace the route through the middle station.","seconds":3,"offset":2.6,"gap":0.25},
+    {"id":"answer","say":"One message crosses two links.","label":"Two links, two hops","motion":"Highlight the two links in order.","seconds":2.5,"offset":1.2}
+  ],
+  "symbols": {
+    "counter": [
+      {"shape":"circle","size":24,"color":"#ffca64"},
+      {"shape":"text","text":"+1","size":23,"xy":[0,8],"color":"#0b0d12"}
+    ]
+  },
+  "layers": [
+    {"op":"place","id":"stations","art":"server","xy":[140,500],"keys":[{"at":"route.start"}],"repeat":{"count":3,"step":[220,0]}},
+    {"op":"transfer","id":"message","art":"packet","at":"route.land","duration":2,"points":[[140,620],[360,620],[580,620]]},
+    {"op":"pulse","id":"count","art":"counter","at":"answer.start","offset":0.15,"positions":[[250,620],[470,620]],"envelope":[0.12,0.65,0.8],"stagger":0.92},
+    {"op":"labels","id":"result","lines":[{"at":"answer.land","text":"1 + 1 = 2 hops","color":"#69e1ab"}]}
+  ],
+  "tracks": [
+    {"id":"bracket","shape":"line","stroke":4,"points":[[140,700],[140,730],[580,730],[580,700]],"keys":[{"at":"answer.start","progress":0},{"at":"answer.land","progress":1}]}
+  ]
+}

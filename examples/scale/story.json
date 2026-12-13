@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "kind": "drawing",
+  "title": "Where the average lives",
+  "voice": "guide",
+  "speed": 0.95,
+  "hold": 1.2,
+  "assumptions": "Twelve identical one-kilogram weights in three groups. Counts change on landing.",
+  "answer": "Equal sharing preserves the sum and gives four weights in each group.",
+  "sources": ["Direct arithmetic. (2 + 4 + 6) / 3 = (3 + 4 + 5) / 3 = (4 + 4 + 4) / 3 = 4."],
+  "beats": [
+    {
+      "id": "hook",
+      "say": "How tall would these three stacks be if we shared the weights equally?",
+      "label": "Can you level them?",
+      "cue": "equally",
+      "motion": "Keep all twelve weights in view.",
+      "gap": 0.18
+    },
+    {
+      "id": "count",
+      "say": "Each block weighs one kilogram. We have two, four, and six.",
+      "label": "Count the weights",
+      "cue": "six",
+      "motion": "Point to each recorded count in order.",
+      "gap": 0.18
+    },
+    {
+      "id": "first",
+      "say": "Slide one weight from the tallest stack to the shortest. Now we've got three, four, and five.",
+      "label": "Move just one",
+      "cue": "shortest",
+      "motion": "Land the first brass block on the left.",
+      "gap": 0.18
+    },
+    {"id": "predict", "say": "Which weight would you move next?", "label": "Your turn", "cue": "next", "motion": "Pause for a prediction.", "gap": 0.72},
+    {
+      "id": "second",
+      "say": "Take one more from the right. Now all three stacks have four.",
+      "label": "Level at four",
+      "cue": "now",
+      "motion": "Move the second brass block and trace the common height.",
+      "gap": 0.18
+    },
+    {
+      "id": "result",
+      "say": "We still have twelve weights. Twelve divided by three is four. That's the average, the amount each group gets when we share equally.",
+      "label": "The average",
+      "cue": "average",
+      "motion": "Verify twelve units across three equal stacks.",
+      "gap": 0.18
+    }
+  ],
+  "symbols": {
+    "fixed": [
+      {"shape": "box", "size": 108, "height": 54, "color": "#386178"},
+      {"shape": "box", "size": 86, "height": 34, "color": "#152231"},
+      {"shape": "text", "text": "1 kg", "size": 22, "xy": [0, 8], "color": "#fcfaf2"}
+    ],
+    "brass": [
+      {"shape": "box", "size": 108, "height": 54, "color": "#ffca64"},
+      {"shape": "box", "size": 86, "height": 34, "color": "#152231"},
+      {"shape": "text", "text": "1 kg", "size": 22, "xy": [0, 8], "color": "#fcfaf2"}
+    ]
+  },
+  "layers": [
+    {
+      "op": "place",
+      "id": "shelves",
+      "xy": [150, 800],
+      "art": {"shape": "box", "size": 146, "height": 9, "color": "#aab3c1"},
+      "keys": [{"at": "hook.start"}],
+      "repeat": {"count": 3, "step": [210, 0]}
+    },
+    {"op": "place", "id": "stack0", "xy": [150, 760], "art": "fixed", "keys": [{"at": "hook.start"}], "repeat": {"count": 2, "step": [0, -65]}},
+    {"op": "place", "id": "stack1", "xy": [360, 760], "art": "fixed", "keys": [{"at": "hook.start"}], "repeat": {"count": 4, "step": [0, -65]}},
+    {"op": "place", "id": "stack2", "xy": [570, 760], "art": "fixed", "keys": [{"at": "hook.start"}], "repeat": {"count": 4, "step": [0, -65]}},
+    {
+      "op": "place",
+      "id": "firstWeight",
+      "art": "brass",
+      "keys": [{"at": "first.start", "x": 570, "y": 435}, {"at": "first.start", "offset": 0.45, "y": 352}, {"at": "first.land", "offset": -0.5, "x": 150}, {"at": "first.land", "y": 630}]
+    },
+    {
+      "op": "place",
+      "id": "secondWeight",
+      "art": "brass",
+      "keys": [
+        {"at": "second.start", "x": 570, "y": 500},
+        {"at": "second.start", "offset": 0.45, "y": 352},
+        {"at": "second.land", "offset": -0.5, "x": 150},
+        {"at": "second.land", "y": 565}
+      ]
+    },
+    {
+      "op": "labels",
+      "id": "math",
+      "size": 34,
+      "lines": [
+        {"at": "hook.start", "text": "12 weights     /     3 stacks"},
+        {"at": "count.two", "text": "2 + 4 + 6 = 12"},
+        {"at": "first.land", "text": "3 + 4 + 5 = 12"},
+        {"at": "second.land", "text": "4 + 4 + 4 = 12"},
+        {"at": "result.divided", "text": "12 ÷ 3 = 4 kg per stack", "color": "#69e1ab"}
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "id": "level",
+      "shape": "line",
+      "stroke": 4,
+      "color": "#69e1ab",
+      "points": [[75, 522], [645, 522]],
+      "keys": [{"at": "second.land", "progress": 0}, {"at": "second.four", "progress": 1}]
+    }
+  ],
+  "interactions": {
+    "fields": {
+      "left": {"xy": [150, 875], "width": 142, "initial": "2 kg"},
+      "middle": {"xy": [360, 875], "width": 142, "initial": "4 kg"},
+      "right": {"xy": [570, 875], "width": 142, "initial": "6 kg"},
+      "total": {"xy": [360, 274], "label": "Total", "initial": "12 kg", "width": 206, "color": "#ffca64"}
+    },
+    "events": [
+      {"at": "hook.land", "focus": ["left", "middle", "right"]},
+      {"at": "count.two", "focus": ["left"]},
+      {"at": "count.four", "focus": ["middle"]},
+      {"at": "count.six", "focus": ["right"]},
+      {"at": "first.land", "expect": {"left": "2 kg", "right": "6 kg"}, "set": {"left": "3 kg", "right": "5 kg"}, "color": "#ffca64"},
+      {"at": "predict.next", "focus": ["right"], "meter": true, "span": 1},
+      {"at": "second.land", "expect": {"left": "3 kg", "right": "5 kg"}, "set": {"left": "4 kg", "right": "4 kg", "middle": "4 kg"}, "color": "#69e1ab"},
+      {"at": "result.twelve", "focus": ["total"], "color": "#ffca64", "span": 1.4},
+      {"at": "result.land", "expect": {"left": "4 kg", "middle": "4 kg", "right": "4 kg"}, "focus": ["left", "middle", "right"], "span": 2},
+      {"at": "result.equally", "focus": ["left", "middle", "right"], "color": "#69e1ab"}
+    ]
+  }
+}

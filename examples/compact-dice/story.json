@@ -1,0 +1,225 @@
+{
+  "version": 1,
+  "title": "Why seven beats twelve",
+  "kind": "drawing",
+  "audience": "Curious beginner",
+  "lang": "en-us",
+  "voice": "guide",
+  "speed": 0.95,
+  "hold": 1.36,
+  "answer": "There are six equally likely ordered pairs with sum seven, and one with sum twelve.",
+  "assumptions": "The two six-sided dice are fair and independent.",
+  "why_this_insight": "The colors distinguish outcomes. Students can now count pairs for any other sum.",
+  "sources": ["Direct enumeration of the 36 ordered pairs in {1,…,6} × {1,…,6}."],
+  "beats": [
+    {
+      "id": "hook",
+      "cue": "twelve",
+      "label": "Seven or twelve?",
+      "motion": "Roll a pair of colored dice. Keep both colors for the grid.",
+      "say": "Which is easier to roll with two dice, seven or twelve?",
+      "gap": 0.76,
+      "sfx": false
+    },
+    {
+      "id": "axes",
+      "cue": "gold",
+      "label": "Two different dice",
+      "motion": "Carry the blue die to its row and the gold die to its column.",
+      "say": "Imagine two fair dice, rolled independently. One is blue. The other is gold.",
+      "gap": 0.15,
+      "sfx": false
+    },
+    {
+      "id": "row",
+      "cue": "six",
+      "label": "Fix blue at one",
+      "motion": "Reveal the top row as the gold face changes.",
+      "say": "Hold blue at one. Gold can land on any number from one to six.",
+      "gap": 0.15,
+      "sfx": false
+    },
+    {
+      "id": "grid",
+      "cue": "pairs",
+      "label": "Every possible roll",
+      "motion": "Extend the same row rule down the board.",
+      "say": "Do that for all six blue faces, and you get thirty six equally likely pairs.",
+      "gap": 0.15,
+      "sfx": false
+    },
+    {
+      "id": "read",
+      "cue": "seven",
+      "label": "Read one square",
+      "motion": "Highlight row one and column six at their intersection.",
+      "say": "Each square shows the total. One on blue and six on gold make seven.",
+      "gap": 0.15,
+      "sfx": true
+    },
+    {
+      "id": "swap",
+      "cue": "different",
+      "label": "Swap the colors",
+      "motion": "Move to the opposite corner while retaining the first highlight.",
+      "say": "Now swap the colors. Six on blue and one on gold give the same total, but a different roll.",
+      "gap": 0.15,
+      "sfx": false
+    },
+    {
+      "id": "trace",
+      "cue": "six",
+      "label": "Count the sevens",
+      "motion": "Mark the remaining four pairs along the diagonal.",
+      "say": "Follow that diagonal. For every blue face, exactly one gold face makes seven. Six ways in all.",
+      "gap": 0.15,
+      "sfx": false
+    },
+    {
+      "id": "predict",
+      "cue": "twelve",
+      "label": "Find twelve",
+      "motion": "Pause on the grid for the viewer to search.",
+      "say": "How many of those thirty six pairs make twelve?",
+      "gap": 0.76,
+      "sfx": false
+    },
+    {
+      "id": "only",
+      "cue": "one",
+      "label": "Only one pair",
+      "motion": "Outline the bottom right cell and compare it with the six matches.",
+      "say": "Just one. Both dice have to show six.",
+      "gap": 0.15,
+      "sfx": true
+    },
+    {
+      "id": "insight",
+      "cue": "pairs",
+      "label": "Count the pairs",
+      "motion": "Compare six highlighted outcomes with the single twelve.",
+      "say": "Seven is six times as likely as twelve. To compare your chances, count the equally likely pairs behind each total.",
+      "gap": 0,
+      "sfx": false
+    }
+  ],
+  "symbols": {"match": [{"shape": "box", "size": 74, "stroke": 5, "color": "#69e1ab"}], "cursor": [{"shape": "box", "size": 80, "stroke": 5, "color": "#ffca64"}]},
+  "layers": [
+    {
+      "op": "place",
+      "id": "face0_1",
+      "art": {"die": 1, "color": "#59d7e9"},
+      "keys": [
+        {"at": "hook.start", "x": 230, "y": 598, "angle": -14, "scale": 2.9},
+        {"at": "hook.land", "angle": 0},
+        {"at": "axes.start"},
+        {"at": "axes.land", "offset": -0.3, "x": 82, "y": 419, "scale": 1}
+      ]
+    },
+    {
+      "op": "place",
+      "id": "columns",
+      "xy": [170, 332],
+      "at": "axes.land",
+      "offset": -1.29,
+      "art": [{"die": 1, "color": "#ffca64"}, {"die": 2, "color": "#ffca64"}, {"die": 3, "color": "#ffca64"}, {"die": 4, "color": "#ffca64"}, {"die": 5, "color": "#ffca64"}],
+      "repeat": {"count": 5, "step": [86, 0], "stagger": 0.16}
+    },
+    {
+      "op": "place",
+      "id": "rows",
+      "xy": [82, 505],
+      "at": "axes.land",
+      "offset": -1.13,
+      "art": [{"die": 2, "color": "#59d7e9"}, {"die": 3, "color": "#59d7e9"}, {"die": 4, "color": "#59d7e9"}, {"die": 5, "color": "#59d7e9"}, {"die": 6, "color": "#59d7e9"}],
+      "repeat": {"count": 5, "step": [0, 86], "stagger": 0.16}
+    },
+    {
+      "op": "place",
+      "id": "face1_6",
+      "art": {"die": 6, "color": "#ffca64"},
+      "keys": [
+        {"at": "hook.start", "x": 490, "y": 598, "angle": 14, "scale": 2.9},
+        {"at": "hook.land", "angle": 0},
+        {"at": "axes.start"},
+        {"at": "axes.land", "offset": -0.3, "x": 600, "y": 332, "scale": 1}
+      ]
+    },
+    {
+      "op": "table",
+      "id": "top",
+      "xy": [170, 419],
+      "step": [86, 86],
+      "rows": 1,
+      "cols": 6,
+      "values": "sum",
+      "at": "row.land",
+      "offset": -2.024,
+      "duration": 0.34,
+      "stagger": [0, 0.326]
+    },
+    {
+      "op": "table",
+      "id": "rest",
+      "xy": [170, 505],
+      "step": [86, 86],
+      "rows": 5,
+      "cols": 6,
+      "first": [2, 1],
+      "values": "sum",
+      "at": "grid.start",
+      "offset": 0.095,
+      "duration": 0.34,
+      "stagger": [0.38, 0.095]
+    },
+    {"op": "place", "id": "oneSix", "art": "match", "xy": [600, 419], "at": "read.land", "offset": -0.34},
+    {"op": "place", "id": "sixOne", "art": "match", "xy": [170, 849], "at": "swap.gold", "offset": -0.3, "duration": 0.3},
+    {
+      "op": "place",
+      "id": "diagonal",
+      "art": "match",
+      "xy": [514, 505],
+      "at": "trace.start",
+      "offset": 1.13,
+      "duration": 0.45,
+      "repeat": {"count": 4, "step": [-86, 86], "stagger": 1.13}
+    },
+    {"op": "place", "id": "twelve", "art": {"shape": "box", "color": "#ff8985", "size": 74, "stroke": 5}, "xy": [600, 849], "at": "only.land", "offset": -0.3},
+    {
+      "op": "labels",
+      "id": "captions",
+      "lines": [
+        {"at": "hook.start", "text": "Which total is more likely?"},
+        {"at": "axes.start", "text": "Blue row   +   Gold column", "color": "#c4cbd8"},
+        {"at": "grid.start", "text": "6 × 6 = 36 pairs", "offset": 1.9},
+        {"at": "read.land", "text": "1 + 6 = 7", "offset": -0.34, "duration": 0.34, "color": "#69e1ab"},
+        {"at": "swap.total", "text": "6 + 1 = 7", "offset": -0.34, "duration": 0.34, "color": "#69e1ab"},
+        {"at": "trace.land", "text": "6 ways to make 7", "offset": -0.34, "duration": 0.34, "color": "#69e1ab"},
+        {"at": "predict.start", "text": "How many make 12?"},
+        {"at": "only.start", "text": "6 + 6 = 12", "offset": 0.37, "color": "#ff8985"},
+        {"at": "insight.start", "text": "6 in 36    vs    1 in 36"}
+      ]
+    },
+    {
+      "op": "trace",
+      "id": "pathsread",
+      "beat": "read",
+      "paths": [{"color": "#59d7e9", "points": [[117, 378], [600, 378]]}, {"color": "#ffca64", "points": [[641, 365], [641, 457]]}]
+    },
+    {
+      "op": "trace",
+      "id": "pathsswap",
+      "beat": "swap",
+      "paths": [{"color": "#59d7e9", "points": [[117, 808], [170, 808]]}, {"color": "#ffca64", "points": [[129, 366], [129, 848]]}]
+    },
+    {
+      "op": "pulse",
+      "id": "sevens",
+      "art": "cursor",
+      "at": "insight.start",
+      "positions": [[600, 419], [514, 505], [428, 591], [342, 677], [256, 763], [170, 849]],
+      "peaks": [0.07, 0.08, 0.07, 0.08, 0.07, 0.07]
+    },
+    {"op": "pulse", "id": "single", "art": "cursor", "at": "insight.twelve", "offset": -0.15, "positions": [[600, 849]], "envelope": [0.15, 0.8, 1.07]}
+  ]
+}

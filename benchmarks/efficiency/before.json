@@ -1,0 +1,52 @@
+{
+  "cold": {
+    "seconds": 69.805,
+    "rendered": [
+      "hook",
+      "axes",
+      "row",
+      "grid",
+      "read",
+      "swap",
+      "trace",
+      "predict",
+      "only",
+      "insight"
+    ],
+    "sha256": "4a9359497423d73c97ef5ad3c7955cb24ba74e0bb92254136518b302469bb54e",
+    "frames": 1644,
+    "failures": []
+  },
+  "warm": {
+    "seconds": 6.573,
+    "rendered": [],
+    "sha256": "4a9359497423d73c97ef5ad3c7955cb24ba74e0bb92254136518b302469bb54e",
+    "frames": 1644,
+    "failures": []
+  },
+  "edit": {
+    "seconds": 33.595,
+    "rendered": [
+      "hook",
+      "axes",
+      "row",
+      "grid",
+      "read",
+      "swap",
+      "trace",
+      "predict",
+      "only",
+      "insight"
+    ],
+    "sha256": "e46e8caa3a7cbc691d4483ac4f38060dc10ca16cd5c2a3dbac93c77954542fdf",
+    "frames": 1644,
+    "failures": []
+  },
+  "restore": {
+    "seconds": 6.404,
+    "rendered": [],
+    "sha256": "4a9359497423d73c97ef5ad3c7955cb24ba74e0bb92254136518b302469bb54e",
+    "frames": 1644,
+    "failures": []
+  }
+}
