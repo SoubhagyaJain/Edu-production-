@@ -64,6 +64,9 @@ audio/
 *.jpeg
 *.png
 *.gif
+!/docs/previews/the-camera-that-bends-time.gif
+!/docs/previews/one-booking-two-requests.gif
+!/docs/previews/why-seven-beats-twelve.gif
 *.webp
 *.svg
 *.otf

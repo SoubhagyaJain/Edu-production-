@@ -6,7 +6,18 @@ Give Codex a topic, paper, PDF, chapter, URL, script or reference clip in a chat
 
 The Python tools run locally. They never launch another reasoning session or contact a language model. Model selection and reasoning effort belong to the current chat. No project credentials or separate inference service are needed. A terminal by itself can replay authored plans and prepare new inputs. New reasoning and creative work require an active Codex conversation.
 
+## Sample videos
+
+Select a preview for the full MP4 with narration and selectable English captions.
+
+| The camera that bends time | One booking, two requests | Why seven beats twelve |
+| :---: | :---: | :---: |
+| [![A seaplane propeller appears bent in a photograph](docs/previews/the-camera-that-bends-time.gif)](https://github.com/SoubhagyaJain/Edu-production-/releases/download/sample-videos/the-camera-that-bends-time.mp4) | [![A phone waits for confirmation while the server holds a seat](docs/previews/one-booking-two-requests.gif)](https://github.com/SoubhagyaJain/Edu-production-/releases/download/sample-videos/one-booking-two-requests.mp4) | [![Blue and gold dice form a grid of possible rolls](docs/previews/why-seven-beats-twelve.gif)](https://github.com/SoubhagyaJain/Edu-production-/releases/download/sample-videos/why-seven-beats-twelve.mp4) |
+| Rolling shutter · [1:25 MP4](https://github.com/SoubhagyaJain/Edu-production-/releases/download/sample-videos/the-camera-that-bends-time.mp4) | Idempotent retries · [1:10 MP4](https://github.com/SoubhagyaJain/Edu-production-/releases/download/sample-videos/one-booking-two-requests.mp4) | Dice probability · [0:55 MP4](https://github.com/SoubhagyaJain/Edu-production-/releases/download/sample-videos/why-seven-beats-twelve.mp4) |
+| [Replay `make shutter`](#reproduce-a-production) | [Editable scene](examples/booking/story.json) | [Editable scene](examples/compact-dice/story.json) |
+
 ## Set up a checkout
+
 
 Use 64-bit Python 3.12 with venv, Git, FFmpeg with libx264 and ffprobe on PATH. On Ubuntu install `ffmpeg libegl1 libegl-mesa0 libgl1 libfontconfig1` and the matching Python venv package. The project includes a production skill, fonts, artwork, reference measurements and local execution tools. No personal skill installation or private reference clip is required.
 
