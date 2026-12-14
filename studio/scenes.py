@@ -5,6 +5,12 @@ from math import cos, pi, sin, sqrt
 from .art import BG, C, D, G, M, P, R, V, W, Y, clamp, lerp, mix, motion_path, smooth
 
 
+def riemann(s):
+    from .riemann import draw
+
+    draw(s)
+
+
 def shutter(s):
     from .shutter import draw
 

@@ -219,8 +219,15 @@ close|when|Read the curve|Return to the original photograph and trace the differ
     return plan
 
 
+def riemann():
+    from .riemann_lesson import make_plan
+
+    return make_plan()
+
+
 LESSONS = {
-    f.__name__: f for f in (geometry, descent, retry, pendulum, attention, shutter)
+    f.__name__: f
+    for f in (geometry, descent, retry, pendulum, attention, shutter, riemann)
 }
 
 

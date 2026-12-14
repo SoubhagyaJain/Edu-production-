@@ -30,6 +30,8 @@ def environment(story, fps):
         code.append(ROOT / "studio/interactions.py")
     if kind == "shutter":
         code.extend(ROOT / "studio" / name for name in ("shutter.py", "cinema.py"))
+    if kind == "riemann":
+        code.extend(ROOT / "studio" / name for name in ("riemann.py", "cinema.py"))
     fonts = sorted((ROOT / "library/fonts").glob("*/*.ttf"))
     ffmpeg = shutil.which("ffmpeg")
     if not ffmpeg:
