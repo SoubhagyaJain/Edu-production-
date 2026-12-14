@@ -28,6 +28,7 @@ ALIASES = {
     "idempotent retries": "retry",
     "idempotency": "retry",
     "simple pendulum": "pendulum",
+    "riemann hypothesis": "riemann",
     "attention is all you need": "attention",
     "kv cache": "kv",
 }
@@ -172,7 +173,11 @@ def main(argv=None):
                 "For new content, use prepare and author the plan directly in Codex chat. See AGENTS.md."
             )
         project = fresh(args.topic, args.out, args.voice == "recorded")
-        if plan["kind"] == "composition":
+        if plan["kind"] == "riemann":
+            from .riemann_lesson import records
+
+            save(project / "evidence.json", list(records(plan)))
+        elif plan["kind"] == "composition":
             save(
                 project / "evidence.json",
                 [

@@ -10,11 +10,11 @@ The Python tools run locally. They never launch another reasoning session or con
 
 Select a preview for the full MP4 with narration and selectable English captions.
 
-| The camera that bends time | One booking, two requests | Why seven beats twelve |
-| :---: | :---: | :---: |
-| [![A seaplane propeller appears bent in a photograph](docs/previews/the-camera-that-bends-time.gif)](https://github.com/SoubhagyaJain/Edu-production-/releases/download/sample-videos/the-camera-that-bends-time.mp4) | [![A phone waits for confirmation while the server holds a seat](docs/previews/one-booking-two-requests.gif)](https://github.com/SoubhagyaJain/Edu-production-/releases/download/sample-videos/one-booking-two-requests.mp4) | [![Blue and gold dice form a grid of possible rolls](docs/previews/why-seven-beats-twelve.gif)](https://github.com/SoubhagyaJain/Edu-production-/releases/download/sample-videos/why-seven-beats-twelve.mp4) |
-| Rolling shutter · [1:25 MP4](https://github.com/SoubhagyaJain/Edu-production-/releases/download/sample-videos/the-camera-that-bends-time.mp4) | Idempotent retries · [1:10 MP4](https://github.com/SoubhagyaJain/Edu-production-/releases/download/sample-videos/one-booking-two-requests.mp4) | Dice probability · [0:55 MP4](https://github.com/SoubhagyaJain/Edu-production-/releases/download/sample-videos/why-seven-beats-twelve.mp4) |
-| [Replay `make shutter`](#reproduce-a-production) | [Editable scene](examples/booking/story.json) | [Editable scene](examples/compact-dice/story.json) |
+| The Riemann Hypothesis | The camera that bends time | One booking, two requests | Why seven beats twelve |
+| :---: | :---: | :---: | :---: |
+| [![A point climbs the critical line as the zeta function traces a curve to zero](docs/previews/the-riemann-hypothesis.gif)](https://github.com/SoubhagyaJain/Edu-production-/releases/download/sample-videos/the-riemann-hypothesis.mp4) | [![A seaplane propeller appears bent in a photograph](docs/previews/the-camera-that-bends-time.gif)](https://github.com/SoubhagyaJain/Edu-production-/releases/download/sample-videos/the-camera-that-bends-time.mp4) | [![A phone waits for confirmation while the server holds a seat](docs/previews/one-booking-two-requests.gif)](https://github.com/SoubhagyaJain/Edu-production-/releases/download/sample-videos/one-booking-two-requests.mp4) | [![Blue and gold dice form a grid of possible rolls](docs/previews/why-seven-beats-twelve.gif)](https://github.com/SoubhagyaJain/Edu-production-/releases/download/sample-videos/why-seven-beats-twelve.mp4) |
+| Why the zeros line up · [8:34 MP4](https://github.com/SoubhagyaJain/Edu-production-/releases/download/sample-videos/the-riemann-hypothesis.mp4) | Rolling shutter · [1:25 MP4](https://github.com/SoubhagyaJain/Edu-production-/releases/download/sample-videos/the-camera-that-bends-time.mp4) | Idempotent retries · [1:10 MP4](https://github.com/SoubhagyaJain/Edu-production-/releases/download/sample-videos/one-booking-two-requests.mp4) | Dice probability · [0:55 MP4](https://github.com/SoubhagyaJain/Edu-production-/releases/download/sample-videos/why-seven-beats-twelve.mp4) |
+| [Chapters, sources and replay](docs/riemann.md) | [Replay `make shutter`](#reproduce-a-production) | [Editable scene](examples/booking/story.json) | [Editable scene](examples/compact-dice/story.json) |
 
 ## Set up a checkout
 
@@ -89,7 +89,7 @@ $p = "productions/dice-replay"
 & $python -m studio package $p
 ```
 
-Use a fresh directory for every new production. The `make` command replays built-in lessons on geometry, gradient descent, idempotent retries, the pendulum, attention and the KV cache. For new subjects, `prepare` creates the brief. Codex then authors the story in chat. The renderer accepts new drawings without adding a template.
+Use a fresh directory for every new production. The `make` command replays built-in lessons on geometry, gradient descent, idempotent retries, the pendulum, attention, the KV cache, rolling shutter and the Riemann Hypothesis. For new subjects, `prepare` creates the brief. Codex then authors the story in chat. The renderer accepts new drawings without adding a template.
 
 ## Author and iterate
 
