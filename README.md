@@ -8,7 +8,7 @@ The Python tools run locally. They never launch another reasoning session or con
 
 ## Set up a checkout
 
-Use 64-bit Python 3.12 with venv, Git, FFmpeg with libx264 and ffprobe on PATH. On Ubuntu install `ffmpeg libgl1 libfontconfig1` and the matching Python venv package. The project includes a production skill, fonts, artwork, reference measurements and local execution tools. No personal skill installation or private reference clip is required.
+Use 64-bit Python 3.12 with venv, Git, FFmpeg with libx264 and ffprobe on PATH. On Ubuntu install `ffmpeg libegl1 libegl-mesa0 libgl1 libfontconfig1` and the matching Python venv package. The project includes a production skill, fonts, artwork, reference measurements and local execution tools. No personal skill installation or private reference clip is required.
 
 ```sh
 git clone https://github.com/SoubhagyaJain/Edu-production-.git
